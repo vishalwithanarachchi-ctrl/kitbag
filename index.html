@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KitBag — Try the hobby before you own the gear</title>
+
+<!-- ============================================================
+  SETUP NOTES FOR [YOUR NAME] — read before publishing
+  1. WAITLIST FORM: already wired to the group's real, live Google
+     Form (the one linked in @kitbag.au's Instagram bio). It is
+     embedded via iframe below — no further setup needed for this
+     part. Check real responses any time in Google Forms > Responses.
+  2. ANALYTICS: this page does NOT track visitors yet. Follow the
+     on-page Google Analytics instructions to add your own GA4
+     tag. Page visits are not measured until you do this — don't
+     report traffic or conversion numbers until GA4 confirms them.
+  3. Prices, commission and segment shown here are the Stage 1
+     recommendation — read the accompanying report before you
+     personalise or defend these numbers.
+============================================================= -->
+
+<style>
+  :root{
+    --canvas:#eee7d6;
+    --canvas-dark:#e2d9c2;
+    --ink:#20281c;
+    --ink-soft:#4a5240;
+    --moss:#2f3d26;
+    --moss-deep:#1c2517;
+    --rust:#bc5b23;
+    --rust-deep:#8f4318;
+    --lake:#22585a;
+    --lake-soft:#e3edec;
+    --tag-string:#c9b389;
+    --cream:#faf7ef;
+    --line:#c9bc9c;
+    --ok:#3c6b3a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--canvas);
+    color:var(--ink);
+    font-family:'Work Sans', 'Segoe UI', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @font-face{
+    font-family:'Fraunces';
+    src:local('Fraunces');
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', Georgia, 'Times New Roman', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--moss-deep);
+    margin:0;
+  }
+  .mono{
+    font-family:'IBM Plex Mono','Courier New',monospace;
+  }
+  a{color:inherit;}
+  img{max-width:100%;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    color:var(--rust-deep);
+    font-weight:600;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(238,231,214,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:8px;
+    background:var(--moss);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--cream);font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;
+    transform:rotate(-4deg);
+  }
+  .brand-name{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;}
+  .nav-links{display:flex;gap:22px;font-size:0.92rem;}
+  .nav-links a{text-decoration:none;color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--rust-deep);}
+  .nav-cta{
+    background:var(--rust);color:var(--cream);
+    padding:9px 16px;border-radius:6px;font-weight:600;font-size:0.88rem;
+    text-decoration:none;
+  }
+  @media(max-width:720px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:64px 0 40px;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;}
+  @media(max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.06;margin-top:14px;}
+  .hero h1 em{font-style:normal;color:var(--rust);}
+  .hero p.lede{font-size:1.12rem;color:var(--ink-soft);max-width:46ch;margin-top:18px;}
+  .hero-ctas{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--moss);color:var(--cream);border:none;
+    padding:14px 26px;border-radius:7px;font-weight:600;font-size:1rem;
+    cursor:pointer;text-decoration:none;display:inline-block;
+  }
+  .btn-primary:hover{background:var(--moss-deep);}
+  .btn-ghost{
+    background:transparent;color:var(--moss-deep);border:1.5px solid var(--moss-deep);
+    padding:13px 24px;border-radius:7px;font-weight:600;font-size:1rem;
+    cursor:pointer;text-decoration:none;display:inline-block;
+  }
+  .hero-stats{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap;}
+  .hero-stat .num{font-family:'IBM Plex Mono',monospace;font-size:1.5rem;font-weight:700;color:var(--moss-deep);}
+  .hero-stat .lbl{font-size:0.8rem;color:var(--ink-soft);}
+
+  /* hero visual: stacked gear tags */
+  .hero-visual{position:relative;height:340px;}
+  .float-tag{
+    position:absolute;background:var(--cream);
+    border:1px solid var(--line);border-radius:8px;
+    padding:14px 16px;width:190px;box-shadow:0 10px 24px rgba(32,40,28,0.14);
+  }
+  .float-tag::before{
+    content:'';position:absolute;top:-9px;left:20px;
+    width:16px;height:16px;border-radius:50%;
+    background:var(--canvas);border:2px solid var(--tag-string);
+  }
+  .tag-1{top:6%;left:4%;transform:rotate(-6deg);}
+  .tag-2{top:38%;left:32%;transform:rotate(4deg);z-index:2;}
+  .tag-3{top:62%;left:2%;transform:rotate(-3deg);}
+  .float-tag .tname{font-weight:600;font-size:0.92rem;}
+  .float-tag .tprice{font-family:'IBM Plex Mono',monospace;color:var(--rust-deep);font-weight:700;font-size:1.15rem;margin-top:4px;}
+  .float-tag .tby{font-size:0.74rem;color:var(--ink-soft);margin-top:2px;}
+  @media(max-width:860px){ .hero-visual{display:none;} }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:56px 0;}
+  .section-head{max-width:640px;margin-bottom:36px;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:10px;}
+  .divider{height:1px;background:var(--line);}
+
+  /* ---------- PROBLEM ---------- */
+  .problem-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:820px){ .problem-cards{grid-template-columns:1fr;} }
+  .p-card{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:22px;}
+  .p-card .k{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--rust);}
+  .p-card h3{font-size:1.05rem;margin-top:8px;}
+  .p-card p{font-size:0.92rem;color:var(--ink-soft);margin-top:8px;}
+
+  /* ---------- SEGMENT ---------- */
+  .segment-box{
+    background:var(--moss);color:var(--cream);
+    border-radius:14px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:32px;
+  }
+  @media(max-width:820px){ .segment-box{grid-template-columns:1fr;} }
+  .segment-box h3{color:var(--cream);font-size:1.3rem;}
+  .segment-box .formula{
+    font-family:'IBM Plex Mono',monospace;font-size:0.88rem;line-height:1.7;
+    background:rgba(255,255,255,0.08);border-radius:8px;padding:16px;margin-top:14px;
+  }
+  .segment-box .formula b{color:var(--rust);}
+  .side-label{
+    font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;
+    text-transform:uppercase;color:#cfd8c4;margin-bottom:6px;display:block;
+  }
+  .two-sided{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}
+  @media(max-width:600px){ .two-sided{grid-template-columns:1fr;} }
+  .two-sided .side{background:rgba(255,255,255,0.06);border-radius:8px;padding:16px;}
+  .two-sided h4{color:var(--cream);font-family:'Fraunces',serif;font-size:1.05rem;margin-bottom:6px;}
+  .two-sided p{font-size:0.88rem;color:#dfe6d5;}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media(max-width:820px){ .steps{grid-template-columns:1fr;} }
+  .step{position:relative;padding-left:0;}
+  .step .stepnum{
+    font-family:'Fraunces',serif;font-size:2.6rem;color:var(--tag-string);
+    line-height:1;
+  }
+  .step h3{margin-top:6px;font-size:1.1rem;}
+  .step p{font-size:0.92rem;color:var(--ink-soft);margin-top:8px;}
+
+  /* ---------- PRICING TAGS ---------- */
+  .pricing-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  @media(max-width:780px){ .pricing-wrap{grid-template-columns:1fr;} }
+  .price-tag{
+    background:var(--cream);border:1px solid var(--line);
+    border-radius:4px 14px 14px 4px;position:relative;padding:30px 26px 26px 40px;
+  }
+  .price-tag::before{
+    content:'';position:absolute;left:-1px;top:24px;bottom:24px;width:6px;
+    background:var(--rust);border-radius:3px 0 0 3px;
+  }
+  .price-tag .hole{
+    position:absolute;left:14px;top:14px;width:14px;height:14px;border-radius:50%;
+    background:var(--canvas);border:2px solid var(--tag-string);
+  }
+  .price-tag.premium::before{background:var(--lake);}
+  .price-tag .tier-name{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:0.76rem;color:var(--ink-soft);}
+  .price-tag h3{font-size:1.5rem;margin-top:6px;}
+  .price-tag .price{font-family:'IBM Plex Mono',monospace;font-size:2.1rem;font-weight:700;color:var(--rust-deep);margin-top:10px;}
+  .price-tag.premium .price{color:var(--lake);}
+  .price-tag .price span{font-size:0.95rem;font-weight:500;color:var(--ink-soft);}
+  .price-tag ul{list-style:none;padding:0;margin:18px 0 0;}
+  .price-tag li{font-size:0.92rem;padding:7px 0;border-top:1px dashed var(--line);color:var(--ink-soft);}
+  .price-tag li:first-child{border-top:none;}
+  .price-tag li::before{content:'✓ ';color:var(--ok);font-weight:700;}
+  .fee-note{
+    margin-top:22px;background:var(--lake-soft);border:1px solid #bcd6d4;
+    border-radius:8px;padding:16px 18px;font-size:0.9rem;color:var(--ink);
+  }
+  .fee-note b{color:var(--lake);}
+
+  /* ---------- COMPARISON ---------- */
+  table.compare{width:100%;border-collapse:collapse;font-size:0.92rem;background:var(--cream);border-radius:10px;overflow:hidden;}
+  table.compare th, table.compare td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);}
+  table.compare thead th{background:var(--moss);color:var(--cream);font-family:'Fraunces',serif;font-weight:600;}
+  table.compare tbody tr:nth-child(odd){background:#f5f0e2;}
+  table.compare td.hl{font-weight:700;color:var(--rust-deep);}
+  .compare-scroll{overflow-x:auto;}
+
+  /* ---------- TRUST ---------- */
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media(max-width:900px){ .trust-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:520px){ .trust-grid{grid-template-columns:1fr;} }
+  .trust-card{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:20px;text-align:left;}
+  .trust-card .icon{font-size:1.5rem;}
+  .trust-card h4{font-family:'Fraunces',serif;font-size:1.02rem;margin-top:8px;}
+  .trust-card p{font-size:0.86rem;color:var(--ink-soft);margin-top:6px;}
+
+  /* ---------- WAITLIST ---------- */
+  .waitlist-box{
+    background:var(--rust);color:var(--cream);border-radius:16px;
+    padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;
+  }
+  @media(max-width:820px){ .waitlist-box{grid-template-columns:1fr;padding:30px;} }
+  .waitlist-box h2{color:var(--cream);font-size:1.9rem;}
+  .waitlist-box p{color:#fbe9de;margin-top:12px;}
+  form.waitlist{display:flex;flex-direction:column;gap:12px;}
+  form.waitlist input, form.waitlist select{
+    padding:13px 14px;border-radius:7px;border:none;font-size:0.96rem;font-family:inherit;
+  }
+  form.waitlist button{
+    background:var(--moss-deep);color:var(--cream);border:none;
+    padding:14px;border-radius:7px;font-weight:700;font-size:1rem;cursor:pointer;
+    margin-top:4px;
+  }
+  form.waitlist button:hover{background:var(--moss);}
+  .form-msg{font-size:0.85rem;margin-top:6px;color:#fff3ea;}
+  .gform-embed{
+    background:var(--cream);border-radius:12px;padding:10px;
+    box-shadow:0 14px 30px rgba(32,40,28,0.22);
+  }
+  .gform-embed iframe{border-radius:8px;display:block;background:#fff;}
+  .gform-fallback{font-size:0.78rem;color:var(--ink-soft);text-align:center;margin-top:8px;}
+  .gform-fallback a{color:var(--rust-deep);font-weight:600;}
+
+  /* ---------- FOUNDER / ANALYTICS PANEL ---------- */
+  .founder-panel{
+    background:var(--cream);border:1px dashed var(--tag-string);border-radius:12px;padding:26px 28px;
+  }
+  .founder-panel h3{font-size:1.05rem;}
+  .founder-panel h4{font-size:0.95rem;margin-top:18px;color:var(--moss-deep);}
+  .founder-panel ol, .founder-panel ul{font-size:0.9rem;color:var(--ink-soft);padding-left:20px;}
+  .founder-panel li{margin-bottom:6px;}
+  .founder-panel code{
+    background:#e9e2ce;padding:2px 6px;border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:0.85rem;
+  }
+  .warn{background:#fbeee0;border:1px solid #e5c8a1;border-radius:8px;padding:12px 14px;font-size:0.85rem;margin-top:14px;}
+
+  footer{padding:34px 0 60px;text-align:center;color:var(--ink-soft);font-size:0.82rem;}
+  footer a{color:var(--rust-deep);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark">K</div>
+      <div class="brand-name">KitBag</div>
+    </div>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#compare">Compare</a>
+      <a href="#trust">Trust &amp; safety</a>
+    </div>
+    <a class="nav-cta" href="#waitlist">Join the waitlist</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Carlton · Fitzroy · Brunswick pilot</span>
+      <h1>Try the hobby.<br><em>Rent</em> the gear.<br>Skip the $300 gamble.</h1>
+      <p class="lede">KitBag is a peer-to-peer marketplace where locals rent underused hobby
+        equipment — tents, cameras, climbing gear, watersports kit — from a neighbour
+        instead of buying it outright to find out if a new hobby actually sticks.</p>
+      <div class="hero-ctas">
+        <a href="#waitlist" class="btn-primary">Join the waitlist</a>
+        <a href="#pricing" class="btn-ghost">See pricing</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">30,698</div><div class="lbl">people aged 20–44 across the<br>three-suburb pilot area (ABS 2021)</div></div>
+        <div class="hero-stat"><div class="num">~$14</div><div class="lbl">modelled blended price per<br>rental-day (Stage 1 estimate)</div></div>
+        <div class="hero-stat"><div class="num">15%</div><div class="lbl">KitBag platform commission<br>per completed booking</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-tag tag-1"><div class="hole"></div><div class="tname">2‑Person Tent</div><div class="tprice">$12 / day</div><div class="tby">Owner: Priya, Brunswick</div></div>
+      <div class="float-tag tag-2"><div class="hole"></div><div class="tname">Mirrorless Camera</div><div class="tprice">$22 / day</div><div class="tby">Owner: Sam, Fitzroy</div></div>
+      <div class="float-tag tag-3"><div class="hole"></div><div class="tname">Bouldering Pad</div><div class="tprice">$14 / day</div><div class="tby">Owner: Theo, Carlton</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The problem</span>
+      <h2>Trying a new hobby shouldn't cost more than the hobby itself</h2>
+    </div>
+    <div class="problem-cards">
+      <div class="p-card">
+        <div class="k">01</div>
+        <h3>Buying is the default</h3>
+        <p>A first tent, camera or climbing harness usually means a $100–$500 outlay before you know
+          whether you'll use it twice or twenty times.</p>
+      </div>
+      <div class="p-card">
+        <div class="k">02</div>
+        <h3>The alternatives are awkward</h3>
+        <p>Borrowing from friends relies on luck and timing. Facebook Marketplace and Gumtree work,
+          but there's no verification, no deposit and no comeback if gear is damaged.</p>
+      </div>
+      <div class="p-card">
+        <div class="k">03</div>
+        <h3>Good gear sits idle nearby</h3>
+        <p>Someone within walking distance already owns the item you need — it's in a
+          cupboard, unused most of the year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROP + SEGMENT -->
+<section id="segment">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Value proposition &amp; first customer</span>
+      <h2>Who KitBag is built for first</h2>
+    </div>
+    <div class="segment-box">
+      <div>
+        <span class="side-label">Market definition</span>
+        <h3>A testable first segment — not "everyone aged 20–44"</h3>
+        <p style="color:#dfe6d5;font-size:0.94rem;margin-top:10px;">A population of ~30,700 is a
+          statistic, not a market. KitBag's first testable customer is narrower and specific:</p>
+        <div class="formula">
+          We are entering the market for <b>trying a new hobby without buying full equipment</b>
+          among <b>renters aged 20–39 in share housing or apartments in Carlton, Fitzroy and Brunswick</b>,
+          in the <b>first weeks of taking up a hobby such as camping, photography or watersports —
+          when they're not yet sure it will stick</b>, currently served by <b>buying entry-level gear
+          outright, borrowing from friends, free listings on Facebook Marketplace / Gumtree, or not
+          trying the hobby at all</b>.
+        </div>
+      </div>
+      <div>
+        <span class="side-label">Two sides of the marketplace</span>
+        <div class="two-sided">
+          <div class="side">
+            <h4>Renters (demand side)</h4>
+            <p>Young renters and share-housers with limited storage and an unresolved "should I buy
+              this?" moment. Value: try before you buy, no storage burden, lower cost than ownership
+              for occasional use.</p>
+          </div>
+          <div class="side">
+            <h4>Owners (supply side)</h4>
+            <p>Locals aged 25–44 who already own hobby gear used only a handful of times a year.
+              Value: idle gear earns money instead of gathering dust, with deposit protection against
+              damage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps, both sides of the market</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="stepnum">01</div>
+        <h3>Browse &amp; book nearby gear</h3>
+        <p>Search verified local listings by hobby, suburb and date. See owner ratings, deposit
+          amount and total cost before you commit.</p>
+      </div>
+      <div class="step">
+        <div class="stepnum">02</div>
+        <h3>Pick up, use, return</h3>
+        <p>Meet the owner (or use a suburb drop-point), confirm condition with photos in the app,
+          and enjoy the hobby without the upfront spend.</p>
+      </div>
+      <div class="step">
+        <div class="stepnum">03</div>
+        <h3>Rate, refund, repeat</h3>
+        <p>Deposit is released once the item's condition is confirmed. Both sides rate the
+          exchange, building the trust score that makes the next booking easier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Two tiers, priced to what the gear is worth</h2>
+      <p style="color:var(--ink-soft);margin-top:10px;font-size:0.96rem;">Renters pay the tag price
+        shown on each listing. There is no separate booking fee on top — KitBag's commission is
+        deducted from the owner's payout, not added to the renter's price.</p>
+    </div>
+    <div class="pricing-wrap">
+      <div class="price-tag">
+        <div class="hole"></div>
+        <div class="tier-name">Tier 1</div>
+        <h3>Basic</h3>
+        <div class="price">$12<span> / day</span></div>
+        <ul>
+          <li>Items valued up to ~$150 to replace</li>
+          <li>Tents, camp chairs, sleeping bags, sports gear, board games, small tools</li>
+          <li>$40 refundable deposit, held on card</li>
+          <li>Verified owner &amp; renter profiles</li>
+        </ul>
+      </div>
+      <div class="price-tag premium">
+        <div class="hole"></div>
+        <div class="tier-name">Tier 2</div>
+        <h3>Adventure</h3>
+        <div class="price">$22<span> / day</span></div>
+        <ul>
+          <li>Higher-value items, ~$150–$600 to replace</li>
+          <li>Cameras, e-bikes, kayaks, climbing sets, DJ gear</li>
+          <li>$120 refundable deposit, held on card</li>
+          <li>Priority support &amp; damage mediation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fee-note">
+      <b>KitBag's commission: 15% of the booking price</b>, deducted from the owner's payout on every
+      completed rental (e.g. on a $12/day Basic booking, the owner receives $10.20 and KitBag keeps
+      $1.80). This is the Stage 1 recommended rate — see the accompanying report for how it was
+      benchmarked against comparable marketplaces and reconciles the group's earlier $10 and 12%
+      figures. It is a recommendation to test, not a guaranteed final price.
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How KitBag compares</span>
+      <h2>Named alternatives, side by side</h2>
+    </div>
+    <div class="compare-scroll">
+      <table class="compare">
+        <thead>
+          <tr><th>Option</th><th>Typical cost</th><th>Verification / deposit</th><th>Best for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="hl">KitBag</td>
+            <td>$12–$22 per day, no separate booking fee to renters</td>
+            <td>Yes — profile verification, ratings, refundable deposit</td>
+            <td>Trying a hobby locally, low commitment, protected by a deposit</td>
+          </tr>
+          <tr>
+            <td>SURP (surp.com.au)</td>
+            <td>Rental price set by owner + flat booking fee ($5–$35 by item value)</td>
+            <td>Yes — "SURP Shield" damage waiver, Stripe checkout</td>
+            <td>General tool/trailer sharing across Australia, broader category</td>
+          </tr>
+          <tr>
+            <td>Traditional shop hire (single category)</td>
+            <td>$25–$62 per day</td>
+            <td>Store policy only, no deposit-based marketplace trust</td>
+            <td>Committed hobbyists who don't mind the higher day rate</td>
+          </tr>
+          <tr>
+            <td>Buying new (single category)</td>
+            <td>$279–$629 upfront</td>
+            <td>Manufacturer warranty only</td>
+            <td>Hobbies you're already committed to continuing</td>
+          </tr>
+          <tr>
+            <td>Facebook Marketplace / Gumtree</td>
+            <td>Free to browse; price negotiated peer-to-peer</td>
+            <td>No formal verification, deposit or recourse</td>
+            <td>One-off, low-stakes borrowing among people who already trust each other</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.8rem;color:var(--ink-soft);margin-top:10px;">Shop-hire and buying-new figures
+      are the group's own primary market research (Instagram, KitBag). Sources and access dates for
+      every figure above are listed in Appendix C of the accompanying Stage 1 report.</p>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Trust &amp; safety</span>
+      <h2>What protects both sides of the swap</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card"><div class="icon">🔒</div><h4>Refundable deposit</h4><p>Held on the renter's card and released once the owner confirms the item's condition on return.</p></div>
+      <div class="trust-card"><div class="icon">🪪</div><h4>ID-verified profiles</h4><p>Both renters and owners verify their identity before their first booking.</p></div>
+      <div class="trust-card"><div class="icon">⭐</div><h4>Two-way ratings</h4><p>Every completed rental is rated by both sides, building a visible trust score over time.</p></div>
+      <div class="trust-card"><div class="icon">📸</div><h4>Condition photos</h4><p>Pickup and return photos are logged in-app to resolve any damage disputes fairly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section id="waitlist">
+  <div class="wrap">
+    <div class="waitlist-box">
+      <div>
+        <span class="eyebrow" style="color:#ffe3d1;">Be first in</span>
+        <h2>Join the KitBag waitlist</h2>
+        <p>We're testing demand in Carlton, Fitzroy and Brunswick before we build the full app.
+          Tell us which side of the marketplace you're on and we'll be in touch when the pilot opens.</p>
+        <p style="font-size:0.8rem;margin-top:16px;">This is our real, live waitlist — the same form
+          linked in @kitbag.au's Instagram bio. Every response here goes straight into our actual
+          Google Forms responses sheet, not a demo.</p>
+      </div>
+      <div class="gform-embed">
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLSfb-MjTZ4Nq72h1ZYJyEt0GyZAR2OOtaNnrtzQQR9jh8V0qYA/viewform?embedded=true"
+          width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0"
+          title="KitBag waitlist — Google Form">Loading…</iframe>
+        <p class="gform-fallback">Form not loading? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfb-MjTZ4Nq72h1ZYJyEt0GyZAR2OOtaNnrtzQQR9jh8V0qYA/viewform" target="_blank" rel="noopener">Open it in a new tab</a> instead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER / SETUP PANEL -->
+<section id="founder-setup">
+  <div class="wrap">
+    <div class="founder-panel">
+      <span class="eyebrow">For the founder — not shown to customers as "results"</span>
+      <h3>What's already wired up, and what's still needed</h3>
+      <p style="font-size:0.9rem;color:var(--ink-soft);">The waitlist above is <b>already real</b> —
+        it embeds the live Google Form linked in @kitbag.au's Instagram bio, the same one the group
+        has been sharing. Any submission through it lands in the group's actual Google Forms
+        responses sheet. That part of the "no simulated evidence" requirement is already satisfied.
+        Analytics is the one thing still missing.</p>
+
+      <h4>Checking your real waitlist responses</h4>
+      <ol>
+        <li>Open the form's edit view in Google Forms and click the <b>Responses</b> tab.</li>
+        <li>This shows real counts and answers — email, hobby interest, and renter/owner/both — for
+          every person who has actually submitted, including via this page.</li>
+        <li>Screenshot this tab for Appendix A once you have at least one real response through the
+          embedded page (test it yourself first).</li>
+      </ol>
+
+      <h4>Installing real analytics (Google Analytics 4) — still to do</h4>
+      <ol>
+        <li>Create a free GA4 property at <code>analytics.google.com</code> and copy your Measurement ID
+          (looks like <code>G-XXXXXXX</code>).</li>
+        <li>Paste the standard GA4 snippet Google gives you into the <code>&lt;head&gt;</code> of this
+          file, above the closing <code>&lt;/head&gt;</code> tag.</li>
+        <li>Publish the page, then check the GA4 "Realtime" report to confirm visits are being
+          recorded before you rely on any traffic numbers.</li>
+      </ol>
+
+      <div class="warn">
+        <b>Integrity note:</b> the embedded form is real, so genuine responses through it are genuine
+        evidence — but page visits and traffic are not yet measured until GA4 is installed. Don't
+        report visitor counts, conversion rates, or "interest levels" until GA4 confirms them; report
+        only what the Google Forms Responses tab actually shows.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>KitBag is a student venture concept developed for ECX2320, Monash University. Prices,
+      commission and market-size figures on this page are Stage 1 assumptions and estimates —
+      see the accompanying economic analysis report for sources, formulas and sensitivity ranges.
+      The waitlist above is a real, live form; response counts should be read from Google Forms
+      directly, not assumed from this page.</p>
+    <p style="margin-top:8px;">© KitBag concept, 2026 — not a live, trading business.</p>
+  </div>
+</footer>
+
+</body>
+</html>
